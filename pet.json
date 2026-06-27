@@ -1,0 +1,92 @@
+{
+  "name": "Killjoy",
+  "displayName": "奇乐 (Killjoy)",
+  "version": "1.0.0",
+  "author": "Codex Pet Generator",
+  "description": "无畏契约 VALORANT 哨卫特工奇乐 - Q版像素桌宠",
+  "source": "VALORANT by Riot Games",
+  "sprite": {
+    "file": "spritesheet.png",
+    "sheetWidth": 1536,
+    "sheetHeight": 1872,
+    "cellWidth": 192,
+    "cellHeight": 208,
+    "columns": 8,
+    "rows": 9
+  },
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 6,
+      "frameTime": 150,
+      "loop": true,
+      "description": "待机呼吸"
+    },
+    "walk_right": {
+      "row": 1,
+      "frames": 8,
+      "frameTime": 80,
+      "loop": true,
+      "description": "向右行走"
+    },
+    "walk_left": {
+      "row": 2,
+      "frames": 8,
+      "frameTime": 80,
+      "loop": true,
+      "description": "向左行走"
+    },
+    "wave": {
+      "row": 3,
+      "frames": 4,
+      "frameTime": 120,
+      "loop": false,
+      "description": "挥手打招呼"
+    },
+    "jump": {
+      "row": 4,
+      "frames": 5,
+      "frameTime": 100,
+      "loop": false,
+      "description": "跳跃"
+    },
+    "sad": {
+      "row": 5,
+      "frames": 8,
+      "frameTime": 120,
+      "loop": true,
+      "description": "失败/沮丧"
+    },
+    "confused": {
+      "row": 6,
+      "frames": 6,
+      "frameTime": 150,
+      "loop": true,
+      "description": "等待/疑惑"
+    },
+    "working": {
+      "row": 7,
+      "frames": 6,
+      "frameTime": 150,
+      "loop": true,
+      "description": "思考/工作中"
+    },
+    "celebrate": {
+      "row": 8,
+      "frames": 6,
+      "frameTime": 100,
+      "loop": true,
+      "description": "完成/开心"
+    }
+  },
+  "physics": {
+    "gravity": 0.5,
+    "groundY": 0,
+    "bounceEnabled": true
+  },
+  "behavior": {
+    "idleTimeout": 5000,
+    "walkSpeed": 2,
+    "interactionRadius": 100
+  }
+}

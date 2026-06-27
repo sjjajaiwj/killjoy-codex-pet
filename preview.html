@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Killjoy Codex Desktop Pet Preview</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #e0e0e0;
+}
+h1 { font-size: 1.5rem; margin-bottom: 0.5rem; color: #ffd700; }
+.subtitle { font-size: 0.85rem; color: #888; margin-bottom: 1.5rem; }
+.pet-container {
+  position: relative;
+  width: 192px;
+  height: 208px;
+  image-rendering: pixelated;
+  margin-bottom: 1.5rem;
+}
+.pet-container canvas {
+  display: block;
+}
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 500px;
+}
+.controls button {
+  padding: 8px 16px;
+  border: 1px solid #444;
+  background: #2a2a3e;
+  color: #ccc;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.controls button:hover { background: #3a3a5e; border-color: #ffd700; color: #ffd700; }
+.controls button.active { background: #ffd70033; border-color: #ffd700; color: #ffd700; }
+.info {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: #666;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<h1>Killjoy Desktop Pet</h1>
+<p class="subtitle">奇乐 · VALORANT Sentinel · Codex 桌宠精灵</p>
+
+<div class="pet-container">
+  <canvas id="pet" width="192" height="208"></canvas>
+</div>
+
+<div class="controls">
+  <button class="active" data-anim="idle">待机</button>
+  <button data-anim="walk_right">右跑</button>
+  <button data-anim="walk_left">左跑</button>
+  <button data-anim="wave">挥手</button>
+  <button data-anim="jump">跳跃</button>
+  <button data-anim="sad">沮丧</button>
+  <button data-anim="confused">疑惑</button>
+  <button data-anim="working">思考</button>
+  <button data-anim="celebrate">开心</button>
+</div>
+
+<p class="info">1536×1872 精灵表 | 8列×9行 | 192×208/格 | RGBA透明</p>
+
+<script>
+const CONFIG = {
+  "idle":       { row: 0, frames: 6, fps: 8 },
+  "walk_right": { row: 1, frames: 8, fps: 12 },
+  "walk_left":  { row: 2, frames: 8, fps: 12 },
+  "wave":       { row: 3, frames: 4, fps: 6 },
+  "jump":       { row: 4, frames: 5, fps: 8 },
+  "sad":        { row: 5, frames: 8, fps: 6 },
+  "confused":   { row: 6, frames: 6, fps: 6 },
+  "working":    { row: 7, frames: 6, fps: 6 },
+  "celebrate":  { row: 8, frames: 6, fps: 10 },
+};
+
+const CELL_W = 192, CELL_H = 208;
+const canvas = document.getElementById('pet');
+const ctx = canvas.getContext('2d');
+const sheet = new Image();
+sheet.src = 'spritesheet.png';
+
+let currentAnim = 'idle';
+let frameIdx = 0;
+let lastFrameTime = 0;
+
+function draw() {
+  ctx.clearRect(0, 0, CELL_W, CELL_H);
+  const cfg = CONFIG[currentAnim];
+  const sx = frameIdx * CELL_W;
+  const sy = cfg.row * CELL_H;
+  ctx.drawImage(sheet, sx, sy, CELL_W, CELL_H, 0, 0, CELL_W, CELL_H);
+}
+
+function update(timestamp) {
+  const cfg = CONFIG[currentAnim];
+  const interval = 1000 / cfg.fps;
+  if (timestamp - lastFrameTime >= interval) {
+    frameIdx = (frameIdx + 1) % cfg.frames;
+    lastFrameTime = timestamp;
+    draw();
+  }
+  requestAnimationFrame(update);
+}
+
+sheet.onload = () => {
+  draw();
+  requestAnimationFrame(update);
+};
+
+document.querySelectorAll('.controls button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentAnim = btn.dataset.anim;
+    frameIdx = 0;
+  });
+});
+</script>
+
+</body>
+</html>
